@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.env
+*.key
+__pycache__/
+.m2-froid/
+sorties/

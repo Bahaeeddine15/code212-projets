@@ -1,0 +1,13 @@
+configuration-as-code
+coverage
+credentials-binding
+docker-workflow
+git
+github-branch-source
+job-dsl
+junit
+pipeline-stage-view
+plain-credentials
+sonar
+timestamper
+workflow-aggregator

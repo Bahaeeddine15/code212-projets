@@ -1,0 +1,41 @@
+// Chantier 05 : simulation du déploiement progressif, sur une image déjà attestée.
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timestamps()
+    }
+    parameters {
+        string(name: 'DIGEST', defaultValue: '', description: 'Digest de l\'image stable (sha256:...)')
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'rm -rf sorties'
+            }
+        }
+        stage('Candidate saine') {
+            steps {
+                sh 'sh ci/canari.sh "$DIGEST" 0'
+            }
+        }
+        stage('Candidate ralentie') {
+            steps {
+                script {
+                    int code = sh(script: 'sh ci/canari.sh "$DIGEST" 400', returnStatus: true)
+                    if (code != 3) {
+                        error "Interruption attendue (code 3), obtenu ${code}"
+                    }
+                }
+                echo 'La version dégradée a bien été interrompue.'
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: 'sorties/canari-*', allowEmptyArchive: true
+        }
+    }
+}

@@ -1,0 +1,72 @@
+name: code212-labo
+services:
+  jenkins:
+    build: ./jenkins
+    container_name: code212-jenkins
+    # Labo local uniquement : root et le socket Docker permettent de construire les images.
+    user: root
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:8443:8443"]
+    environment:
+      CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?}
+      ENCADRANT_PASSWORD: ${ENCADRANT_PASSWORD:?}
+      COSIGN_PASSWORD: ${COSIGN_PASSWORD:?}
+      APP_REPO_URL: ${APP_REPO_URL:?}
+      CONFIG_REPO_URL: ${CONFIG_REPO_URL:?}
+      RESERVATIONS_REPO_URL: ${RESERVATIONS_REPO_URL:?}
+      SONAR_TOKEN: ${SONAR_TOKEN:?}
+      GITHUB_USER: ${GITHUB_USER:?}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?}
+      # Testcontainers lance ses conteneurs sur l'hôte Docker Desktop.
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+  registre:
+    image: registry:3
+    container_name: registre
+    ports: ["127.0.0.1:5001:5000"]
+    volumes: ["registre:/var/lib/registry"]
+  base:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: code212
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: code212
+    volumes: ["base:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U code212"]
+      interval: 3s
+      retries: 20
+  # Instance de suivi : elle enregistre V1, V2 et V3. Elle est distincte de la recette.
+  plateforme:
+    build:
+      context: ..
+      dockerfile: labo/plateforme/Dockerfile
+    container_name: plateforme
+    ports: ["127.0.0.1:8090:8080"]
+    environment:
+      DB_URL: jdbc:postgresql://base:5432/code212
+      DB_USER: code212
+      DB_PASSWORD: ${DB_PASSWORD:?}
+    depends_on:
+      base: {condition: service_healthy}
+    restart: on-failure
+  # TP 4 seulement : docker compose --profile sonar ... up -d
+  sonarqube:
+    image: sonarqube:community
+    container_name: sonarqube
+    profiles: [sonar]
+    ports: ["127.0.0.1:9000:9000"]
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes: ["sonarqube:/opt/sonarqube/data"]
+networks:
+  default:
+    name: code212-labo
+volumes:
+  jenkins_home:
+  registre:
+  base:
+  sonarqube:
