@@ -16,6 +16,7 @@ final class FournisseurResultatBuild implements AutoCloseable {
         serveur.createContext("/builds/42", echange -> {
             try (echange) {
                 var corps = new LinkedHashMap<String, Object>();
+                corps.put("commit", COMMIT);
                 corps.put("buildNumber", 42);
                 corps.put("passed", true);
                 byte[] donnees = new ObjectMapper().writeValueAsBytes(corps);
