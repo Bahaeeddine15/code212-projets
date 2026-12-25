@@ -1,0 +1,81 @@
+{
+  "consumer": {
+    "name": "code212-projets"
+  },
+  "interactions": [
+    {
+      "description": "la lecture du r\u00E9sultat du build 42",
+      "providerStates": [
+        {
+          "name": "le build 42 est termin\u00E9"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/builds/42"
+      },
+      "response": {
+        "body": {
+          "buildNumber": 42,
+          "commit": "9f1c2d3e4b5a69788796a5b4c3d2e1f001234567",
+          "passed": true
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=UTF-8"
+        },
+        "matchingRules": {
+          "body": {
+            "$.buildNumber": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.commit": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{40}"
+                }
+              ]
+            },
+            "$.passed": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.21"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "jenkins-resultats"
+  }
+}
