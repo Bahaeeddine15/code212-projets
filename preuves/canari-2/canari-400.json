@@ -1,0 +1,23 @@
+{
+  "stable": {
+    "requetes": 240,
+    "erreurs": 0,
+    "p50_ms": 6.0,
+    "p95_ms": 14.7
+  },
+  "candidate": {
+    "requetes": 240,
+    "erreurs": 0,
+    "p50_ms": 407.0,
+    "p95_ms": 412.8
+  },
+  "mode": "simulation locale sur deux conteneurs, sans répartition progressive du trafic",
+  "seuil_p95_ms": 250,
+  "seuil_erreurs": 0.01,
+  "duree_s": 30,
+  "min_requetes": 100,
+  "decision": "INTERROMPRE",
+  "motifs": [
+    "p95 412.8 ms > seuil 250 ms"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "stable": {
+    "requetes": 240,
+    "erreurs": 0,
+    "p50_ms": 6.1,
+    "p95_ms": 12.1
+  },
+  "candidate": {
+    "requetes": 240,
+    "erreurs": 0,
+    "p50_ms": 5.9,
+    "p95_ms": 11.5
+  },
+  "mode": "simulation locale sur deux conteneurs, sans répartition progressive du trafic",
+  "seuil_p95_ms": 250,
+  "seuil_erreurs": 0.01,
+  "duree_s": 30,
+  "min_requetes": 100,
+  "decision": "PROMOUVOIR",
+  "motifs": []
+}

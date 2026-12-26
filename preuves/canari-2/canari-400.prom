@@ -1,0 +1,13 @@
+# TYPE http_requetes_total counter
+http_requetes_total{code="200"} 240
+# TYPE http_duree_secondes histogram
+http_duree_secondes_bucket{le="0.01"} 0
+http_duree_secondes_bucket{le="0.05"} 0
+http_duree_secondes_bucket{le="0.1"} 0
+http_duree_secondes_bucket{le="0.25"} 0
+http_duree_secondes_bucket{le="0.5"} 240
+http_duree_secondes_bucket{le="1.0"} 240
+http_duree_secondes_bucket{le="2.5"} 240
+http_duree_secondes_bucket{le="+Inf"} 240
+http_duree_secondes_sum 96.367937
+http_duree_secondes_count 240

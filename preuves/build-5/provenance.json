@@ -1,0 +1,8 @@
+{
+  "commit": "91d49d25744bae1e962b3a42f271db97070de5aa",
+  "buildNumber": 5,
+  "imageDigest": "sha256:41ea639a939ccaaa81f69ad7ab080a7583ab4c4408f2896d3d3bfae0ba7b853a",
+  "job": "code212-projets",
+  "sbomSha256": "b177b089813faa476d67ac4e6479558b1c9959316d477d5f0c700c09b466ccb0",
+  "sbomPerimetre": "JAR et dépendances Maven d'exécution ; système et JRE de l'image exclus"
+}
