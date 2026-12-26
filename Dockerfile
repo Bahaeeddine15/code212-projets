@@ -7,6 +7,7 @@ ENV APP_COMMIT=$APP_COMMIT APP_BUILD=$APP_BUILD HOTE=0.0.0.0
 WORKDIR /app
 COPY target/lib/ lib/
 COPY target/code212-projets.jar .
+ENV SANTE_DEMO=ko
 USER 10001
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "code212-projets.jar"]
