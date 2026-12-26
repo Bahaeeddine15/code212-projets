@@ -133,15 +133,6 @@ Job `code212-canari`. Le premier lancement échoue faute de paramètre ; le rela
 
 **Capture 6** : les trois tableaux. L'exemple doit donner 13 minutes pour V2. Versionner les CSV utilisés.
 
-## Répartition et questions probables
-
-| Membre | Partie                      | À savoir expliquer                                                                                                                                                                         |
-| ------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A      | États et chantier 01       | Pourquoi une base éphémère ? Les tests partent des vraies migrations, sur une base vide. Qui garantit que le label suit le digest ? Une clé étrangère composée (id, commit, digest). |
-| B      | Chantier 02 et Jenkinsfile  | Pact vérifie la **forme** de la réponse ; `ResultatAutreCommitTest` vérifie le **sens** : une réponse bien formée peut concerner un autre commit.                        |
-| C      | Chantiers 03 et 04          | Un tag peut être déplacé, un digest identifie un contenu. L'attestation prouve quel build l'a produit. Git décrit l'état voulu, Argo CD l'applique, `git revert` restaure.           |
-| D      | Chantiers 05 et 06, rapport | Le p95 montre la lenteur qu'une moyenne peut masquer. V1 et V3 n'ont pas de délai de livraison : elles ne sont jamais arrivées en recette saine.                                          |
-
 ## En cas de problème
 
 - **Une soumission reste bloquée** (approbation expirée, build interrompu) : faire un nouveau commit et soumettre une nouvelle révision. Un résultat enregistré ne se modifie pas.
